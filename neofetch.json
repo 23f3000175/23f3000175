@@ -46,7 +46,15 @@
           "value": "VS Code"
         }
       ]
-    }
+    },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] },
+    { "fields": [] }
   ],
 
   "stats": {
