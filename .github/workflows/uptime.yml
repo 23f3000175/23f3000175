@@ -1,0 +1,26 @@
+name: Update Uptime
+
+on:
+  schedule:
+    # 00:05 IST every day
+    - cron: "35 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the Uptime field
+        run: python3 scripts/update_uptime.py
+      - name: Commit if changed
+        run: |
+          git diff --quiet neofetch.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update uptime" neofetch.json
+          git push
